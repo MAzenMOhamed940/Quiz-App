@@ -1,7 +1,7 @@
 import Quiz from "./quiz.js";
 
 export default class Question {
-  // TODO: Create constructor(quiz, container, onQuizEnd)
+
 
   constructor(quiz, container, onQuizEnd) {
     this.quiz = quiz;
@@ -25,7 +25,6 @@ export default class Question {
       ),
       wrong: new Audio("./sounds/mixkit-game-show-wrong-answer-buzz-950.wav"),
       warning: new Audio("./sounds/fast-clock-ticking_join.mp3"),
-      end: new Audio("./sounds/quiz_completed.wav"),
     };
   }
 
@@ -190,6 +189,7 @@ export default class Question {
   }
 
   checkAnswer(choiceElement) {
+    this.sounds.warning.pause();
     if (this.answered) return;
     this.answered = true;
     this.stopTimer();
@@ -210,8 +210,6 @@ export default class Question {
     this.animateQuestion(100);
   }
 
-  // TODO: Create highlightCorrectAnswer() method
-  // Find the button with correct answer and add 'correct-reveal' class
   highlightCorrectAnswer() {
     const answerButtons = this.container.querySelectorAll(".answer-btn");
     answerButtons.forEach((button) => {

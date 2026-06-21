@@ -101,7 +101,8 @@ export default class Quiz {
   endQuiz() {
     const percentage = this.getScorePercentage();
     const isHighScore = this.isHighScore();
-    this.sounds.end.play();
+    const endSound = new Audio("./sounds/quiz_completed.wav");
+    endSound.play().catch((err) => console.log("Sound play failed:", err));
     if (isHighScore) {
       this.saveHighScore();
     }
