@@ -103,6 +103,7 @@ export default class Quiz {
     const isHighScore = this.isHighScore();
     const endSound = new Audio("./sounds/quiz_completed.wav");
     endSound.play().catch((err) => console.log("Sound play failed:", err));
+
     if (isHighScore) {
       this.saveHighScore();
     }
@@ -124,17 +125,17 @@ export default class Quiz {
         </h4>
         <ul class="leaderboard-list">
           <li class="leaderboard-item gold">
-            <span class="leaderboard-rank">${highScores[0] ? "1" : "N/A"}</span>
+            <span class="leaderboard-rank">1</span>
             <span class="leaderboard-name">${highScores[0] ? highScores[0].name : "N/A"}</span>
             <span class="leaderboard-score">${highScores[0] ? highScores[0].percentage + "%" : "N/A"}</span>
           </li>
           <li class="leaderboard-item silver">
-            <span class="leaderboard-rank">${highScores[1] ? "2" : "N/A"}</span>
+            <span class="leaderboard-rank">2</span>
             <span class="leaderboard-name">${highScores[1] ? highScores[1].name : "N/A"}</span>
             <span class="leaderboard-score">${highScores[1] ? highScores[1].percentage + "%" : "N/A"}</span>
           </li>
           <li class="leaderboard-item bronze">
-            <span class="leaderboard-rank">${highScores[2] ? "3" : "N/A"}</span>
+            <span class="leaderboard-rank">3</span>
             <span class="leaderboard-name">${highScores[2] ? highScores[2].name : "N/A"}</span>
             <span class="leaderboard-score">${highScores[2] ? highScores[2].percentage + "%" : "N/A"}</span>
           </li>
